@@ -39,8 +39,10 @@
 
 ## Container
 
+- [Debian bullseye の devcontainer が apt-get の 404 で落ちたときに、bookworm へ上げて踏んだこと](Container/Debian bullseyeのdevcontainerがapt-getの404で落ちたときにbookwormへ上げて踏んだこと.md)
 - [VirtualBox + Vagrant で CentOS 6/7 の検証 VM を複数台立てる Vagrantfile の構成](Container/VirtualBoxとVagrantで複数台の検証VMを立てる構成メモ.md)
 - [Windows で Rancher Desktop と VS Code の Dev Container を動かすときに詰まった点](Container/WindowsでRancher-DesktopとDev-Containerを動かすときに詰まった点.md)
+- [useradd の無いベースイメージで Java アプリを非 root で動かすときのユーザーの作り方](Container/useraddの無いベースイメージでJavaアプリを非rootで動かすときのユーザーの作り方.md)
 
 ## DB
 
@@ -89,9 +91,12 @@
 - [DDD とクリーンアーキテクチャ まとめ](Design/DDDとクリーンアーキテクチャの整理.md)
 - [DR を作り込む前に、要求の出どころを確かめて範囲を決めた判断](Design/DRを作り込む前に、要求の出どころを確かめて範囲を決めた判断.md)
 - [OpenAPI を機能ごとのファイルに分割して `$ref` で束ねたときの落とし穴](Design/OpenAPIを機能ごとのファイルに分割してrefで束ねたときの落とし穴.md)
+- [Step Functions と ECS のバッチで、起動漏れと重複起動をどこで止めるか](Design/Step FunctionsとECSのバッチで起動漏れと重複起動をどこで止めるか.md)
 - [TODO アプリのシステム設計を AWS で組む（負荷見積もりから通知・リマインドまで）](Design/TODOアプリのシステム設計をAWSで組む.md)
 - [仕様書のExcelからDDLと設計書を生成する流れで、手で直した値が再生成で戻った件と防ぎ方](Design/仕様書のExcelからDDLと設計書を生成する流れで、手で直した値が再生成で戻った件と防ぎ方.md)
+- [業務ルールの不変条件をマージ前に機械で止める検査の作り方](Design/業務ルールの不変条件をマージ前に機械で止める検査の作り方.md)
 - [画面の二重送信と API の再送を、同じ冪等キーで止める](Design/画面の二重送信とAPIの再送を同じ冪等キーで止める.md)
+- [要件が変わる前提で「変えやすさ」を設計の評価軸にし、上限値を設定値と物理上限に分ける](Design/要件が変わる前提で変えやすさを設計の評価軸にし、上限値を設定値と物理上限に分ける.md)
 - [重い検索で共有の接続プールが埋まるときに、接続を増やさず検索条件を絞る判断](Design/重い検索で共有の接続プールが埋まるときに、接続を増やさず検索条件を絞る判断.md)
 
 ## HA
@@ -124,6 +129,7 @@
 ## Middleware
 
 - [Apache 2.2 の httpd.conf を 2.4 に持ち込んだときに出るエラーと対処](Middleware/Apache2.2から2.4へhttpd.confを持ち込んだときのエラーと対処.md)
+- [Log4j 1.2 から 2 へブリッジで移すと、JSON ログの形が変わり、位置情報の出力が重くなる](Middleware/Log4j1.2から2へブリッジで移すと、JSONログの形が変わり、位置情報の出力が重くなる.md)
 - [Spark 2.4 の SQL で日本語の列名を書くと ParseException になる（バッククォートで回避）](Middleware/Spark2.4のSQLで日本語の列名がParseExceptionになるときの回避.md)
 - [rsyslog の標準スキーマを PostgreSQL のパーティションテーブルにするときに変える点](Middleware/rsyslogのログをPostgreSQLのパーティションテーブルに入れるときの変更点.md)
 
@@ -145,14 +151,24 @@
 
 ## Security
 
+- [CSP を Report-Only から始めるか最初から強制するかと、各ディレクティブの選び方](Security/CSPをReport-Onlyから始めるか最初から強制するかと、各ディレクティブの選び方.md)
+- [Cognito と自前 DB の両方に利用者の状態を持つときの、停止・再開・休眠処理の落とし穴](Security/Cognitoと自前DBの両方に利用者の状態を持つときの停止・再開・休眠処理の落とし穴.md)
 - [Cognitoのカスタムログイン画面では、パスワードを伴う経路をAdmin系APIに寄せ、プール側の許可フローと対で変える](Security/Cognitoのカスタムログイン画面では、パスワードを伴う経路をAdmin系APIに寄せ、プール側の許可フローと対で変える.md)
 - [Cognitoのパスワード履歴を入れると、同じ値でChangePasswordを呼ぶ再認証が壊れる](Security/Cognitoのパスワード履歴を入れると、同じ値でChangePasswordを呼ぶ再認証が壊れる.md)
+- [IP 制限を特定のホスト名だけに掛けるなら、ロールとログインできるホストを結び付ける](Security/IP制限を特定のホスト名だけに掛けるなら、ロールとログインできるホストを結び付ける.md)
 - [バッチで KMS のデータキーを使い、AES-CTR で項目を暗号化する](Security/KMSのデータキーとAES-CTRでバッチの項目を暗号化する.md)
+- [パスワード再設定リンクのトークンはアクセスログのクエリに残るので、開いた時点で使い切ってセッションへ移す](Security/パスワード再設定リンクのトークンはアクセスログのクエリに残るので、開いた時点で使い切ってセッションへ移す.md)
 - [複数サーバーのパスワード定期変更を、管理用 DB 1つから一括で反映する](Security/パスワード定期変更を管理用DBで一括反映する.md)
+- [パスワード欄の表示切り替えを、CSP で nonce 付きの1本のスクリプトだけ許して足す](Security/パスワード欄の表示切り替えを、CSPでnonce付きの1本のスクリプトだけ許して足す.md)
+- [メール MFA を使う Cognito のプールで、パスワード再設定をどう持つか](Security/メールMFAを使うCognitoのプールでパスワード再設定をどう持つか.md)
+- [メール OTP だけの MFA で受信箱を失った利用者の戻し方と、Cognito で登録メールを付け替えるときの落とし穴](Security/メールOTPだけのMFAで受信箱を失った利用者の戻し方と、Cognitoで登録メールを付け替えるときの落とし穴.md)
+- [招待するアカウントの「宛先の保存」と「発行」を分けるときの置き場と、Cognito と自前 DB の失敗順](Security/招待するアカウントの宛先の保存と発行を分けるときの置き場と、Cognitoと自前DBの失敗順.md)
 - [認証基盤の一過性の失敗と資格情報の失効を別の例外に分けないと、Cognitoのスロットリングだけでログアウトされる](Security/認証基盤の一過性の失敗と資格情報の失効を別の例外に分けないと、Cognitoのスロットリングだけでログアウトされる.md)
+- [転送ヘッダーを信頼する設定の悪用のされ方と、前段のフィルタを通さないテストの空振り](Security/転送ヘッダーを信頼する設定の悪用のされ方と、前段のフィルタを通さないテストの空振り.md)
 
 ## SpringBoot
 
+- [Java 8 から Java 21 へ上げた HTTP アプリで、同じ負荷の応答時間と CPU 使用率を比べた](SpringBoot/Java8からJava21へ上げたHTTPアプリで、同じ負荷の応答時間とCPU使用率を比べた.md)
 - [Spring Boot 4 と Java 25 で新規にバックエンドを組んで踏んだ非互換](SpringBoot/Spring Boot 4とJava 25で新規に組んで踏んだ非互換.md)
 - [Spring Modulith の verify を後から入れるために、パッケージの循環を凍結して減らす](SpringBoot/Spring Modulithのverifyを後から入れるためにパッケージの循環を凍結して減らす.md)
 - [Thymeleaf SSR で JavaScript を使わずに確認モーダルを組む](SpringBoot/Thymeleaf SSRでJavaScriptを使わずに確認モーダルを組む.md)
@@ -200,3 +216,4 @@
 - 開発プロセス / [工程判定のクライテリアとリリース判定をチェックシートで回すときに決めたこと](Work/開発プロセス/工程判定のクライテリアとリリース判定をチェックシートで回すときに決めたこと.md)
 - 開発プロセス / [期日が固定の改修で、振り返りから分かった進め方](Work/開発プロセス/期日が固定の改修で、振り返りから分かった進め方.md)
 - 開発プロセス / [組み込んだ SaaS の SDK が終了するときに、放置か削除かを運用中の実績で判断した記録](Work/開発プロセス/組み込んだSaaSのSDKが終了するときに、放置か削除かを運用中の実績で判断した記録.md)
+- 開発プロセス / [要件が固まらないときに仮決めで進める判断と、仮決めを管理する形](Work/開発プロセス/要件が固まらないときに仮決めで進める判断と、仮決めを管理する形.md)
