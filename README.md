@@ -11,7 +11,6 @@
 - APIGateway / [Slack 通知を API Gateway・SQS・Lambda の中継に集め、API 定義の公開順を Terraform でそろえた](AWS/APIGateway/Slack通知をAPIGatewayとSQSとLambdaの中継に集め、API定義の公開順をTerraformでそろえた.md)
 - Athena / [AWS のログを Athena で読むテーブルが、エラーを出さずに空や 0 件を返す原因と見つけ方](AWS/Athena/AWSのログをAthenaで読むテーブルが、エラーを出さずに空や0件を返す原因と見つけ方.md)
 - Backup / [AWS Backup から EFS を復元したときの置き場所と、項目レベル復元のパスの書き方](AWS/Backup/AWS-BackupからEFSを復元したときの置き場所と項目レベル復元のパスの書き方.md)
-- CDK / [CDK（TypeScript）の L1 コンストラクトで ALB と Auto Scaling グループを組み、userdata に設定ファイルを埋め込む](AWS/CDK/CDKのL1でALBとASGを組み、userdataへ設定ファイルを埋め込む.md)
 - CloudWatch / [AWS の監視で決めたアラートのしきい値・通知レベルと、CloudTrail 由来アラートを受けたときの初動](AWS/CloudWatch/AWSの監視で決めたアラート基準と通知レベル、CloudTrail系アラートの初動.md)
 - CloudWatch / [CloudWatch Synthetics の canary を改ざん検知に使って踏んだこと](AWS/CloudWatch/CloudWatch-Syntheticsのcanaryを改ざん検知に使って踏んだこと.md)
 - CloudWatch / [CloudWatch Agent の設定ウィザードで詰まる点（collectd の types.db エラーとパラメータストア名）](AWS/CloudWatch/CloudWatchAgentの設定ウィザードで詰まる点.md)
@@ -21,7 +20,6 @@
 - CodeBuild / [CodeBuild で黙って壊れていた 2 件（キャッシュキーが空のハッシュで固定、サブモジュールだけ古い認証で取得）](AWS/CodeBuild/CodeBuildで黙って壊れていた2件（キャッシュキーが空のハッシュで固定、サブモジュールだけ古い認証で取得）.md)
 - DMS / [本番の Aurora PostgreSQL を DMS で S3 へ流し、マスクしてから Athena と QuickSight で見るデータレイクの構成と設定の理由](AWS/DMS/本番のAurora-PostgreSQLをDMSでS3へ流し、マスクしてからAthenaとQuickSightで見るデータレイクの構成と設定の理由.md)
 - DirectConnect / [ホスト型接続から Transit VIF の専有 Direct Connect へ移したときの経路設計と監視の判断](AWS/DirectConnect/ホスト型接続からTransitVIFの専有DXへ移したときの経路設計と監視の判断.md)
-- EC2 / [Amazon Linux 2 で OpenSSL 1.1.1 を自前ビルドし、httpd の mod_ssl だけを作り直して差し替える](AWS/EC2/AmazonLinux2でhttpdのmod_sslだけOpenSSL1.1.1でビルドし直す.md)
 - EC2 / [EC2 のステータスチェック失敗のアラームを受けたときに、判断を誤りやすい点](AWS/EC2/EC2のステータスチェック失敗のアラームを受けたときに、判断を誤りやすい点.md)
 - EC2 / [Inspector の High を CVE 指定で当てるとき、`-y` なしで依存の巻き込みを先に見る](AWS/EC2/InspectorのHighをCVE指定で当てるとき、-yなしで依存の巻き込みを先に見る.md)
 - EC2 / [インターネットアクセスの無い EC2 で yum を使う（S3 の Gateway 型 VPC エンドポイント）](AWS/EC2/インターネットアクセス無しでyumを使う.md)
@@ -36,7 +34,6 @@
 - ECS / [FireLens から Firehose へのログがスロットリングされると、バッチ自体が遅くなる](AWS/ECS/FireLensからFirehoseへのログがスロットリングされるとバッチ自体が遅くなる.md)
 - ECS / [aws-vault で複数サービスの再デプロイを並列に流す前に、1 回だけ前景で MFA を通す](AWS/ECS/aws-vaultで複数サービスの再デプロイを並列に流す前に、1回だけ前景でMFAを通す.md)
 - ECS / [awslogs をノンブロッキングにするときのバッファの決め方と、AWS サポートに聞いて分かったこと](AWS/ECS/awslogsをノンブロッキングにするときのバッファの決め方と、AWSサポートに聞いて分かったこと.md)
-- EventBridge / [EventBridge のイベントパターンを `aws events test-event-pattern` で確認する](AWS/EventBridge/test-event-patternでイベントパターンを確認する.md)
 - Glue / [Glue ジョブのネットワーク設計とワーカー数の落とし穴（VPC・S3 エンドポイント・IP 枯渇）](AWS/Glue/Glueジョブのネットワークとワーカー数の落とし穴.md)
 - IAM / [CloudTrail の認可エラーでロールのセッション名が数字だけのとき、引き受け元の AssumeRole から元の IAM ユーザーをたどる](AWS/IAM/CloudTrailの認可エラーでロールのセッション名が数字だけのとき、引き受け元のAssumeRoleから元のIAMユーザーをたどる.md)
 - IAM / [使われていない IAM ユーザーを自動で無効化する仕組みで、無効化の表し方と判定と通知を決めた](AWS/IAM/使われていないIAMユーザーを自動で無効化する仕組みで、無効化の表し方と判定と通知を決めた.md)
@@ -102,7 +99,6 @@
 - PostgreSQL / [RPM で入れた PostgreSQL・pgpool-II を運用するときに踏みやすい点（contrib のマイナー版、pgpool_status）](DB/PostgreSQL/RPMとsystemdで運用するときに踏みやすい点とpgpoolのstatus復旧.md)
 - PostgreSQL / [SQL の追加と変更をリリース前に実行計画で止める基準と、対象外にした変更](DB/PostgreSQL/SQLの追加と変更をリリース前に実行計画で止める基準と、対象外にした変更.md)
 - PostgreSQL / [VACUUM のログの読み違えと、ロック・排他まわりの挙動メモ](DB/PostgreSQL/VACUUMとロックで分かった挙動.md)
-- PostgreSQL / [WAL の書き込み量を測る方法と、pg_waldump で中身を覗くときの注意](DB/PostgreSQL/WALの書き込み量を測り中身を覗く.md)
 - PostgreSQL / [effective_io_concurrency をビットマップヒープスキャンで試した結果（1 → 0 で 20.9 秒が 3.6 秒）](DB/PostgreSQL/effective_io_concurrencyの効果を計測した.md)
 - PostgreSQL / [join_collapse_limit は結合全体ではなく、結合ツリーの塊ごとに効く](DB/PostgreSQL/join_collapse_limitは結合ツリーの塊ごとに効く.md)
 - PostgreSQL / [json 列に \u0000 が入っていて ->> や -> がエラーになるときの対処](DB/PostgreSQL/jsonの列にNULL文字が入っていて取り出せないときの対処.md)
@@ -111,7 +107,6 @@
 - PostgreSQL / [pg_rman でフルと増分を回す運用の勘所（保持期間の数え方・PITR の注意）](DB/PostgreSQL/pg_rmanによる日次バックアップ運用の勘所.md)
 - PostgreSQL / [pg_statsinfo と pg_dbms_stats で踏んだ点（リポジトリ肥大・不正文字のループ・スキーマ不在）](DB/PostgreSQL/pg_statsinfoとpg_dbms_statsで踏んだ点.md)
 - PostgreSQL / [postgresql.conf で work_mem・log_temp_files・autovacuum_max_workers・tcp_keepalives を決めた理由](DB/PostgreSQL/postgresql.confでwork_memとlog_temp_filesとautovacuum_max_workersとtcp_keepalivesを決めた理由.md)
-- PostgreSQL / [COPY から INSERT 文を作る、ログの実行時間を SQL ごとに集計する、継承パーティションを一括で作るシェルのメモ](DB/PostgreSQL/psqlとシェルで作った小さな運用スクリプトのメモ.md)
 - PostgreSQL / [psql の FETCH_COUNT を設定すると pg_stat_activity に元の SQL が出ない](DB/PostgreSQL/psqlのFETCH_COUNTを設定するとpg_stat_activityに元のSQLが出ない.md)
 - PostgreSQL / [work_mem を超えるメモリ消費、PL/pgSQL の型エラー、pg_stop_backup の待ち、ログイン失敗ログで分かった挙動（サポート問い合わせより）](DB/PostgreSQL/work_memを超えるメモリ消費とPL-pgSQLの型エラー、pg_stop_backupの待ち、ログイン失敗ログで分かった挙動.md)
 - PostgreSQL / [インデックスがあるのに遅い検索とバッチの SQL を直したときに、実行計画と比べ方で確かめたこと](DB/PostgreSQL/インデックスがあるのに遅い検索とバッチのSQLを直したときに、実行計画と比べ方で確かめたこと.md)
@@ -121,7 +116,6 @@
 - PostgreSQL / [PostgreSQL のパーティションテーブルを使うべき場面と、実クエリでの速度比較](DB/PostgreSQL/パーティションテーブルの使いどころと速度比較.md)
 - PostgreSQL / [ページングを結合と絞り込みの前に当てる高速化が成り立つ条件と、それを確かめる試験の作り方](DB/PostgreSQL/ページングを結合と絞り込みの前に当てる高速化が成り立つ条件と、それを確かめる試験の作り方.md)
 - PostgreSQL / [マイグレーションをアプリの起動から CD へ移し、イメージと DB の版を照合する](DB/PostgreSQL/マイグレーションをアプリ起動からCDへ移しイメージとDBの版を照合する.md)
-- PostgreSQL / [PostgreSQL 9.2 から 12 へ上げるときに、既存の SQL・スクリプト・設定が壊れる変更と調べ方](DB/PostgreSQL/メジャーバージョンアップ時に確認する非互換変更と調べ方9.3から12.md)
 - PostgreSQL / [PostgreSQL のレプリケーションで WAL が足りなくなる・同期が切れる・切り替えで迷うときの挙動メモ](DB/PostgreSQL/レプリケーションとWAL保持で分かった挙動.md)
 - PostgreSQL / [ロック待ちのアラートを受けたら、待たせている側を idle in transaction かどうかで見分けて止める](DB/PostgreSQL/ロック待ちのアラートを受けたら、待たせている側をidle-in-transactionかどうかで見分けて止める.md)
 - PostgreSQL / [世代の違う論理ダンプを使い捨ての PostgreSQL にまとめて戻し、postgres_fdw で横断検索する](DB/PostgreSQL/世代の違う論理ダンプを使い捨てのPostgreSQLにまとめて戻し、postgres_fdwで横断検索する.md)
@@ -130,7 +124,6 @@
 - PostgreSQL / [特定の検索だけでバックエンドが Segmentation fault で落ち、PostgreSQL の再起動では直らず OS のページキャッシュを捨てて直った](DB/PostgreSQL/特定の検索だけでバックエンドがSegmentation-faultで落ち、PostgreSQLの再起動では直らずOSのページキャッシュを捨てて直った.md)
 - PostgreSQL / [統計情報が長く古いままだった DB に ANALYZE と pg_repack を入れるとき、速くなる処理と遅くなる処理が分かれた](DB/PostgreSQL/統計情報が長く古いままだったDBにANALYZEとpg_repackを入れるとき、速くなる処理と遅くなる処理が分かれた.md)
 - PostgreSQL / [自作ベンチマークスクリプトで、測定前に状態を揃える 3 点と実値の記録、初回クエリの除き方](DB/PostgreSQL/自作ベンチマークで、測定前に状態を揃える3点と実値の記録、初回クエリの除き方.md)
-- SQLServer / [SQL Server のバックアップを別サーバーにリストアするときに出たエラー二つ（排他アクセスが取れない、ファイルを復元できない）](DB/SQLServer/SQLServerのバックアップを別サーバーにリストアするときに出たエラー二つ.md)
 
 ## Design
 
@@ -173,11 +166,8 @@
 
 ## Linux
 
-- [Ansible のインベントリで、ホストが STAGING か PRODUCTION のどちらか一方だけに属しているか事前チェックする](Linux/Ansibleでホストが本番とステージングの両方に属していないか事前チェックする.md)
 - [EC2（RHEL / Amazon Linux）の初期構築で、ロケール・タイムゾーン・ホスト名を cloud-init の初期化対象から外す](Linux/EC2初期構築でcloud-initに初期設定を上書きさせない.md)
-- [Windows のイベントログを nxlog で Linux の rsyslog に UDP 転送する](Linux/WindowsイベントログをnxlogでrsyslogにUDP転送する.md)
 - [bash を SYSLOG_HISTORY 付きで再コンパイルし、全ユーザーのコマンド履歴を rsyslog に残す](Linux/bashのコマンド履歴をrsyslogに集める再コンパイル手順.md)
-- [cron だけで N 世代を使い回すバックアップ（日数を N で割ったあまりをサフィックスにする）](Linux/cronでN世代を使い回すバックアップ.md)
 - [/etc/environmentに置いた環境変数はsshでは見えてもsuやcronのバッチでは読まれないことがある](Linux/etc-environmentに置いた環境変数はsshでは見えてもsuやcronのバッチでは読まれないことがある.md)
 - [logrotate を 0 時に回すとローテート後の日付が当日になる問題と、失敗を syslog の ALERT に一本化した判断](Linux/logrotateを決まった時刻に回し日付と失敗を管理する運用.md)
 - [Linux のデスクトップへ VNC で接続するときの落とし穴（Vino の暗号化、Enter 後の黒画面、RHEL 6 の TigerVNC）](Linux/デスクトップ環境へVNCで接続するときの落とし穴.md)
@@ -187,13 +177,11 @@
 
 ## Middleware
 
-- [Apache 2.2 の httpd.conf を 2.4 に持ち込んだときに出るエラーと対処](Middleware/Apache2.2から2.4へhttpd.confを持ち込んだときのエラーと対処.md)
 - [BizTalk Server の評価版を入れ直したら、同居の SQL Server も期限切れで、旧 DATA フォルダと BAM Portal で詰まった](Middleware/BizTalk-Serverの評価版を入れ直したら、同居のSQL-Serverも期限切れで、旧DATAフォルダとBAM-Portalで詰まった.md)
 - [JDKのHttpServerで作ったモックをApacheの裏に置いたときに、応答が終わらない・リクエスト間で値が混ざる・つながらない原因](Middleware/JDKのHttpServerで作ったモックをApacheの裏に置いたときに、応答が終わらない・リクエスト間で値が混ざる・つながらない原因.md)
 - [Java8で古いjavassistを含むWebアプリがinvalid constant type 15で起動しない](Middleware/Java8で古いjavassistを含むWebアプリがinvalid-constant-type-15で起動しない.md)
 - [Log4j 1.2 から 2 へブリッジで移すと、JSON ログの形が変わり、位置情報の出力が重くなる](Middleware/Log4j1.2から2へブリッジで移すと、JSONログの形が変わり、位置情報の出力が重くなる.md)
 - NocoBase / [NocoBase を外部 DB につないで画面を宣言的に組んだときに分かった、公式に書かれていない挙動](Middleware/NocoBase/NocoBaseを外部DBにつないで画面を宣言的に組んだときに分かった、公式に書かれていない挙動.md)
-- [Spark 2.4 の SQL で日本語の列名を書くと ParseException になる（バッククォートで回避）](Middleware/Spark2.4のSQLで日本語の列名がParseExceptionになるときの回避.md)
 - [Tomcat の Web アプリを別サーバーへ移すときに、WAR の外にある依存を洗い出す](Middleware/TomcatのWebアプリを別サーバーへ移すときに、WARの外にある依存を洗い出す.md)
 - [rsyslog の標準スキーマを PostgreSQL のパーティションテーブルにするときに変える点](Middleware/rsyslogのログをPostgreSQLのパーティションテーブルに入れるときの変更点.md)
 - [名前付きロガーが乱立した古い Java サーバーのログを、監視できる形へ順に直す](Middleware/名前付きロガーが乱立した古いJavaサーバーのログを、監視できる形へ順に直す.md)
@@ -226,8 +214,6 @@
 - [PagerDuty のモバイルアプリを入れると、電話の通知ルールが後ろ倒しに書き換わる](Monitoring/PagerDutyのモバイルアプリを入れると電話の通知ルールが後ろ倒しに書き換わる.md)
 - [SNS のメール型の購読は、通知を表示した画面の unsubscribe リンクを押されるだけで止まる](Monitoring/SNSのメール型の購読は、通知を表示した画面のunsubscribeリンクを押されるだけで止まる.md)
 - [Windows アプリから Serilog の Datadog シンクでログを送ると、オフラインのときに終了処理で画面が止まる](Monitoring/WindowsアプリからSerilogのDatadogシンクでログを送ると、オフラインのときに終了処理で画面が止まる.md)
-- [Zabbix のアクティブチェックが動かないときのエラーメッセージ別の確認点](Monitoring/Zabbixのアクティブチェックが動かないときの確認点.md)
-- [Zabbix のグラフを日本語にする設定と、pg_monz で PostgreSQL / Pgpool-II を監視する前提設定](Monitoring/Zabbixのグラフの日本語化とpg_monzの前提設定.md)
 - [rsyslog の停止を、ログの更新と cron の生存の 2 項目で見張って自動再起動する](Monitoring/rsyslogの停止をログの更新とcronの生存の2項目で見張る.md)
 - [バッチの失敗通知を、ログ監視とイベント連携のどちらへ寄せるかの線引き](Monitoring/バッチの失敗通知を、ログ監視とイベント連携のどちらへ寄せるかの線引き.md)
 - [通信量の少ない ALB の応答時間の監視が外れ値 1 件で鳴るのを、評価の窓とリクエスト数の条件で止める](Monitoring/通信量の少ないALBの応答時間の監視が外れ値1件で鳴るのを、評価の窓とリクエスト数の条件で止める.md)
@@ -262,7 +248,6 @@
 - [Spring Boot 2.5 から 3.5 へ上げたときに計画の外で踏んだことと、RestTemplate を毎回 new していた件](SpringBoot/Spring-Boot-2.5から3.5へ上げたときに計画の外で踏んだことと、RestTemplateを毎回newしていた件.md)
 - [Thymeleaf SSR で JavaScript を使わずに確認モーダルを組む](SpringBoot/Thymeleaf SSRでJavaScriptを使わずに確認モーダルを組む.md)
 - [Thymeleaf の th:utext を棚卸しして改行を CSS で出し、CI で再発を止める](SpringBoot/Thymeleafのth-utextを棚卸しして改行をCSSで出し、CIで再発を止める.md)
-- [Spring Boot のコンテキストパスを設定する](SpringBoot/コンテキストパスの設定.md)
 - [ビルドツールの無い Java アプリで、リリースする jar に意図した変更だけが入っているかを比較で確かめる](SpringBoot/ビルドツールの無いJavaアプリで、リリースするjarに意図した変更だけが入っているかを比較で確かめる.md)
 
 ## Terraform
@@ -270,7 +255,6 @@
 - [AWS の構築で plan は通るのに apply で落ちた箇所と直し方](Terraform/AWSの構築でplanは通るのにapplyで落ちた箇所と直し方.md)
 - [Terraform が持たないものを一覧にして構築と引き継ぎの漏れを防ぐ](Terraform/Terraformが持たないものを一覧にして構築と引き継ぎの漏れを防ぐ.md)
 - [Terraform の設計ガイドラインで決めたことと、本番適用で踏んだこと](Terraform/Terraformの設計ガイドラインで決めたことと本番適用で踏んだこと.md)
-- [Terraform を 0.14 から 1.3 へ上げたとき、Apple シリコンで template プロバイダが入らず init が失敗した](Terraform/Terraformを0.14から1.3へ上げたとき、Appleシリコンでtemplateプロバイダが入らずinitが失敗した.md)
 - [Terragrunt で tfstate をリソース単位に分割して運用するときの勘所](Terraform/Terragruntでtfstateを分割して運用するときのメモ.md)
 - [Terraform の ignore_changes で RDS の再作成や秘密値の上書きを避ける](Terraform/ignore_changesで再作成と値の上書きを避ける.md)
 - [terraform plan の並列度を上げて実行時間を半分にした実測](Terraform/terraform-planの並列度を上げて実行時間を半分にした実測.md)
@@ -307,7 +291,6 @@
 - AI開発 / [宣言ファイルが正本だと言う前に、偽の値を書いて実機に出るかで確かめる](Work/AI開発/宣言ファイルが正本だと言う前に、偽の値を書いて実機に出るかで確かめる.md)
 - AI開発 / [性能試験の AWS メトリクス集めを AI に任せるときにプロンプトへ書いた縛り](Work/AI開発/性能試験のAWSメトリクス集めをAIに任せるときにプロンプトへ書いた縛り.md)
 - AI開発 / [要件から設計を作らせるコマンドが、既存機能の改修でも新規の設計書を作り始めるときの直し方](Work/AI開発/要件から設計を作らせるコマンドが既存機能の改修でも新規の設計書を作り始めるときの直し方.md)
-- PC / [PC のセットアップ（macOS）](Work/PC/setup.md)
 - テスト / [Checkstyle と SpotBugs を違反 0 件で止めるときの設定の穴](Work/テスト/CheckstyleとSpotBugsを違反0件で止めるときの設定の穴.md)
 - テスト / [E2E で Cognito の共有ユーザーとメールを使うときの落とし穴](Work/テスト/E2EでCognitoの共有ユーザーとメールを使うときの落とし穴.md)
 - テスト / [デプロイ後の E2E を CD に載せて起きた版ずれと時間切れ](Work/テスト/デプロイ後のE2EをCDに載せて起きた版ずれと時間切れ.md)
@@ -336,7 +319,6 @@
 - 開発プロセス / [専用線をデータセンターへ引くときの期間の見方と、ネットワーク設計の前に相手へ確かめること](Work/開発プロセス/専用線をデータセンターへ引くときの期間の見方と、ネットワーク設計の前に相手へ確かめること.md)
 - 開発プロセス / [工程判定とリリース判定を、変更の性質と工程のリスクで振り分ける](Work/開発プロセス/工程判定とリリース判定を、変更の性質と工程のリスクで振り分ける.md)
 - 開発プロセス / [新規サービスの初回稼働確認は、当面起きない事象まで並べて確認の時期を決める](Work/開発プロセス/新規サービスの初回稼働確認は、当面起きない事象まで並べて確認の時期を決める.md)
-- 開発プロセス / [期日が固定の改修で、振り返りから分かった進め方](Work/開発プロセス/期日が固定の改修で、振り返りから分かった進め方.md)
 - 開発プロセス / [本番検証と切り戻しの計画は、外部に残る結果と判断の期限から先に決める](Work/開発プロセス/本番検証と切り戻しの計画は、外部に残る結果と判断の期限から先に決める.md)
 - 開発プロセス / [組み込んだ SaaS の SDK が終了するときに、放置か削除かを運用中の実績で判断した記録](Work/開発プロセス/組み込んだSaaSのSDKが終了するときに、放置か削除かを運用中の実績で判断した記録.md)
 - 開発プロセス / [製品の版番号の上げ方を、営業が顧客に一言で説明できるかで決めた運用ルール](Work/開発プロセス/製品の版番号の上げ方を、営業が顧客に一言で説明できるかで決めた運用ルール.md)
