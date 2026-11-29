@@ -77,7 +77,7 @@
 ## Container
 
 - [AI エージェントを動かすための Dev Container は最小にして、コードは IDE で読む](Container/AIエージェントを動かすためのDev-Containerは最小にしてコードはIDEで読む.md)
-- [Debian bullseye の devcontainer が apt-get の 404 で落ちたときに、bookworm へ上げて踏んだこと](Container/Debian bullseyeのdevcontainerがapt-getの404で落ちたときにbookwormへ上げて踏んだこと.md)
+- [Debian bullseye の devcontainer が apt-get の 404 で落ちたときに、bookworm へ上げて踏んだこと](<Container/Debian bullseyeのdevcontainerがapt-getの404で落ちたときにbookwormへ上げて踏んだこと.md>)
 - [OS を書かないベースイメージのタグで、ベース OS が AL2 から AL2023 に変わったときに確かめたこと](Container/OSを書かないベースイメージのタグで、ベースOSがAL2からAL2023に変わったときに確かめたこと.md)
 - [VirtualBox + Vagrant で CentOS 6/7 の検証 VM を複数台立てる Vagrantfile の構成](Container/VirtualBoxとVagrantで複数台の検証VMを立てる構成メモ.md)
 - [Windows でコンテナ環境を動かすときに詰まった点](Container/Windowsでコンテナ環境を動かすときに詰まった点.md)
@@ -150,7 +150,7 @@
 - [DDD とクリーンアーキテクチャ まとめ](Design/DDDとクリーンアーキテクチャの整理.md)
 - [DR を作り込む前に、要求の出どころを確かめて範囲を決めた判断](Design/DRを作り込む前に、要求の出どころを確かめて範囲を決めた判断.md)
 - [OpenAPI を機能ごとのファイルに分割して `$ref` で束ねたときの落とし穴](Design/OpenAPIを機能ごとのファイルに分割してrefで束ねたときの落とし穴.md)
-- [Step Functions と ECS のバッチで、起動漏れと重複起動をどこで止めるか](Design/Step FunctionsとECSのバッチで起動漏れと重複起動をどこで止めるか.md)
+- [Step Functions と ECS のバッチで、起動漏れと重複起動をどこで止めるか](<Design/Step FunctionsとECSのバッチで起動漏れと重複起動をどこで止めるか.md>)
 - [TODO アプリのシステム設計を AWS で組む（負荷見積もり・キャッシュ・FIFO・WebSocket・リマインド）](Design/TODOアプリのシステム設計をAWSで組む.md)
 - [アプリの最大 DB 接続数を、DB のメモリの余裕から逆算してタスク数で割り、上限に達したらすぐエラーを返す](Design/アプリの最大DB接続数を、DBのメモリの余裕から逆算してタスク数で割り、上限に達したらすぐエラーを返す.md)
 - [ファイル連携バッチで、ファイル無し・0件・入力エラー・既存ファイルの扱いを設計の前に決めておく](Design/ファイル連携バッチで、ファイル無し・0件・入力エラー・既存ファイルの扱いを設計の前に決めておく.md)
@@ -214,7 +214,7 @@
 
 ## Mobile
 
-- [Android Studio の「署名付き APK の作成」でデバッグ用の署名が付いた APK ができたので、渡す前に証明書を確かめる](Mobile/Android Studioの「署名付きAPKの作成」でデバッグ用の署名が付いたAPKができたので、渡す前に証明書を確かめる.md)
+- [Android Studio の「署名付き APK の作成」でデバッグ用の署名が付いた APK ができたので、渡す前に証明書を確かめる](<Mobile/Android Studioの「署名付きAPKの作成」でデバッグ用の署名が付いたAPKができたので、渡す前に証明書を確かめる.md>)
 - [AndroidでActivityが再生成されると、長い処理のあとの画面遷移が失敗し、処理が二重に起動する](Mobile/AndroidでActivityが再生成されると、長い処理のあとの画面遷移が失敗し、処理が二重に起動する.md)
 - [Android アプリでデータの保存先を変えた版を切り戻すと、古い保存先に残った古いデータが読まれる](Mobile/Androidアプリでデータの保存先を変えた版を切り戻すと、古い保存先に残った古いデータが読まれる.md)
 - [Firebase を組み込んだモバイルアプリを、接続先を絞ったネットワークで使うときに許可する接続先](Mobile/Firebaseを組み込んだモバイルアプリを、接続先を絞ったネットワークで使うときに許可する接続先.md)
@@ -273,10 +273,10 @@
 
 - [Java 8 から Java 21 へ上げた HTTP アプリで、同じ負荷の応答時間と CPU 使用率を比べた](SpringBoot/Java8からJava21へ上げたHTTPアプリで、同じ負荷の応答時間とCPU使用率を比べた.md)
 - [Javaの暗号処理を毎リクエストの経路に足して遅くなった原因と、改善のつもりの修正が逆効果になった例](SpringBoot/Javaの暗号処理を毎リクエストの経路に足して遅くなった原因と、改善のつもりの修正が逆効果になった例.md)
-- [Spring Boot 4 と Java 25 で新規にバックエンドを組んで踏んだ非互換](SpringBoot/Spring Boot 4とJava 25で新規に組んで踏んだ非互換.md)
-- [Spring Modulith の verify を後から入れるために、パッケージの循環を凍結して減らす](SpringBoot/Spring Modulithのverifyを後から入れるためにパッケージの循環を凍結して減らす.md)
+- [Spring Boot 4 と Java 25 で新規にバックエンドを組んで踏んだ非互換](<SpringBoot/Spring Boot 4とJava 25で新規に組んで踏んだ非互換.md>)
+- [Spring Modulith の verify を後から入れるために、パッケージの循環を凍結して減らす](<SpringBoot/Spring Modulithのverifyを後から入れるためにパッケージの循環を凍結して減らす.md>)
 - [Spring Boot 2.5 から 3.5 へ上げたときに計画の外で踏んだことと、RestTemplate を毎回 new していた件](SpringBoot/Spring-Boot-2.5から3.5へ上げたときに計画の外で踏んだことと、RestTemplateを毎回newしていた件.md)
-- [Thymeleaf SSR で JavaScript を使わずに確認モーダルを組む](SpringBoot/Thymeleaf SSRでJavaScriptを使わずに確認モーダルを組む.md)
+- [Thymeleaf SSR で JavaScript を使わずに確認モーダルを組む](<SpringBoot/Thymeleaf SSRでJavaScriptを使わずに確認モーダルを組む.md>)
 - [Thymeleaf の th:utext を棚卸しして改行を CSS で出し、CI で再発を止める](SpringBoot/Thymeleafのth-utextを棚卸しして改行をCSSで出し、CIで再発を止める.md)
 - [ビルドツールの無い Java アプリで、リリースする jar に意図した変更だけが入っているかを比較で確かめる](SpringBoot/ビルドツールの無いJavaアプリで、リリースするjarに意図した変更だけが入っているかを比較で確かめる.md)
 
@@ -310,8 +310,8 @@
 - AI開発 / [AI に読ませる既知の不具合のファイルには、同じ調査を繰り返させないものだけを載せる](Work/AI開発/AIに読ませる既知の不具合のファイルには、同じ調査を繰り返させないものだけを載せる.md)
 - AI開発 / [AI の利用と活用度を数字で見るときに、指標・記録の取り方・段階の算出で外したこと](Work/AI開発/AIの利用と活用度を数字で見るときに、指標・記録の取り方・段階の算出で外したこと.md)
 - AI開発 / [AI を組み込んだ開発フローを決めるときに、出力のブレと工程と Issue の粒度で決めたこと](Work/AI開発/AIを組み込んだ開発フローを決めるときに、出力のブレと工程とIssueの粒度で決めたこと.md)
-- AI開発 / [Claude Code に任せる操作の境界を permissions の ask で引く](Work/AI開発/Claude Codeに任せる操作の境界をpermissionsのaskで引く.md)
-- AI開発 / [Claude Code の rules を paths で必要なときだけ読ませる](Work/AI開発/Claude Codeのrulesをpathsで必要なときだけ読ませる.md)
+- AI開発 / [Claude Code に任せる操作の境界を permissions の ask で引く](<Work/AI開発/Claude Codeに任せる操作の境界をpermissionsのaskで引く.md>)
+- AI開発 / [Claude Code の rules を paths で必要なときだけ読ませる](<Work/AI開発/Claude Codeのrulesをpathsで必要なときだけ読ませる.md>)
 - AI開発 / [Claude Code と Copilot の両方に同じ指示を配ろうとして、1つのツールに絞った理由](Work/AI開発/Claude-CodeとCopilotの両方に同じ指示を配ろうとして1つのツールに絞った理由.md)
 - AI開発 / [Claude Code の rules が守られないときに強制力のある仕組みを重ねる順と、作り込みの上限](Work/AI開発/Claude-Codeのrulesが守られないときに強制力のある仕組みを重ねる順と、作り込みの上限.md)
 - AI開発 / [GitHub Projects の工程管理を、人ではなく Claude Code に更新させる運用の勘所](Work/AI開発/GitHub-Projectsの工程管理をClaude-Codeに更新させる運用の勘所.md)

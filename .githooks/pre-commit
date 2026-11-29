@@ -18,3 +18,5 @@ if ! out=$(PYTHONIOENCODING=utf-8 $PY scripts/check-tips.py --staged 2>&1); then
   echo "check-tips.py で問題が見つかったので、コミットを止めました。"
   exit 1
 fi
+# 警告（誤検知のある検査）はコミットを止めずに見せる
+printf '%s\n' "$out" | grep '^警告:' || true
