@@ -29,14 +29,4 @@
 
 既存の実装は、チャレンジ名に `_CODE` を付けた汎用のパラメータ名でコードを返していた。この形は TOTP の通常のチャレンジには使えるが、未登録の利用者に来る `MFA_SETUP` には使えない。`MFA_SETUP` の応答に含まれる session で `AssociateSoftwareToken` を呼んで秘密鍵を受け取り、QR コードにして表示し、利用者が入力したコードを `VerifySoftwareToken` で検証してから、チャレンジに応答する処理を新しく作った。
 
-公式の説明で設計に関わったのは次の点である（[TOTP software token MFA](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa-totp.html)、2026-11-28 確認）。
-
-- MFA が必須で、使える要素が無い利用者には、次のサインインで `MFA_SETUP` が返る。メール OTP をプールで無効にすると、既存の利用者はこの状態になる
-- `AssociateSoftwareToken` は、アクセストークンか session 文字列のどちらでも呼べる
-- 一度 TOTP を登録した利用者は、あとでプールの TOTP を無効にしても TOTP で MFA を通せる
-- 受け付けるのは HMAC-SHA1 で生成するコードだけで、SHA-256 のアプリでは `Code mismatch` になる
-- スマートフォンをなくした利用者には `AdminDeleteSoftwareToken` でトークンを消す。ほかに要素が無ければ、次のサインインで `MFA_SETUP` から登録し直せる
-
-## OATH と OAuth を書き分ける
-
-OATH はワンタイムパスワードなどの認証技術を標準化する団体の名前で、認可のプロトコルの OAuth とは別物である。TOTP（RFC 6238）に準拠しても、認証の流れが OAuth に準拠するわけではない。綴りが似ているので、関係者への説明では書き分ける。
+MFA が必須で使える要素が無い利用者には、次のサインインで `MFA_SETUP` が返る。メール OTP をプールで無効にすると、既存の利用者はこの状態になる。そのほかの仕様（`AssociateSoftwareToken` の呼び出し方、受け付けるコードの方式、トークンの削除など）は公式の [TOTP software token MFA](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa-totp.html)（2026-11-28 確認）を参照。

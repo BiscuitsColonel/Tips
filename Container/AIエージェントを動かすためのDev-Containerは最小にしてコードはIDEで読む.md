@@ -1,6 +1,6 @@
 # AI エージェントを動かすための Dev Container は最小にして、コードは IDE で読む
 
-Java のバックエンドを、チームで Claude Code を使って開発するために Dev Container を入れたときの判断と、Windows で遅かった原因の記録。Rancher Desktop で起動するまでの詰まりは [Windows で Rancher Desktop と Dev Container を動かすときに詰まった点](WindowsでRancher-DesktopとDev-Containerを動かすときに詰まった点.md) にある。
+Java のバックエンドを、チームで Claude Code を使って開発するために Dev Container を入れたときの判断と、Windows で遅かった原因の記録。WSL とコンテナの起動で詰まった点は [Windows でコンテナ環境を動かすときに詰まった点](Windowsでコンテナ環境を動かすときに詰まった点.md) にある。
 
 ## 入れた理由は環境をそろえるため
 

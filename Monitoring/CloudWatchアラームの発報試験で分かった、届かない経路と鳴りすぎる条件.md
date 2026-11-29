@@ -4,6 +4,14 @@
 
 （Aurora PostgreSQL 18 と ElastiCache for Valkey を使った）
 
+## SNS トピックを KMS で暗号化していると、アラームの通知が全件失敗する
+
+SNS トピックをカスタマー管理キーで暗号化していて、そのキーポリシーに CloudWatch アラームへの許可が無いと、アラームから SNS への発行が全件失敗する。アラームの状態は ALARM に変わるので、アラームの一覧だけを見ていると気づけない。アラームの履歴で、アクションが `Failed` になり「CloudWatch Alarms does not have authorization to access the SNS topic encryption key.」と出る。
+
+AWS 管理キー `alias/aws/sns` で暗号化したトピックは、キーポリシーを書き換えられないので、アラームからは使えない。カスタマー管理キーのキーポリシーに、`cloudwatch.amazonaws.com` への `kms:Decrypt` と `kms:GenerateDataKey*` を足す（[Why didn't I receive an Amazon SNS notification for my CloudWatch alarm trigger?](https://repost.aws/knowledge-center/cloudwatch-receive-sns-for-alarm-trigger)、2026-11-29 確認）。同じトピックに EventBridge のルールからも送っているなら、そちらもキーを使えるようにする。このときは、EventBridge のターゲットに専用の IAM ロールを付けて直した。
+
+直したあとは、`set-alarm-state` で ALARM にしたときに、アラームの履歴のアクションが `Succeeded` になり、Slack に届くことを確かめる。
+
 ## SNS までは届くのに Slack に出ない経路
 
 3つの経路で、SNS への配信は成功したのに Slack には何も出なかった。どれも Chatbot が中身を扱えずに出さなかった。
@@ -46,6 +54,18 @@
 - ログのアラームは、試験用のログストリームを作り、`put-log-events` で ERROR レベルの JSON を1行入れて鳴らした。終わったらストリームは消す
 - Step Functions の失敗は、数値でない値を引数に渡してステートマシンを手で起動し、1分ほどで FAILED にした。試験だと分かるよう、実行名に接頭辞を付けた
 - `describe-alarm-history` に残るのは 30 日分だけである。それより前に鳴った形跡が無くても、アラームが動く証拠にはならない
+
+### EC2 のログファイルを見張るアラームを本番で試すとき
+
+EC2 上のバッチのログを CloudWatch Logs へ送り、メトリクスフィルタで ERROR を数えている構成では、本番のログファイルへ試験用の行を1行追記して鳴らした。
+
+```sh
+echo -e '\nERROR 監視機能確認用\n' >> /opt/batch/log/app/app.log
+```
+
+本物のログに試験の行が残るので、あとから障害の調査で読んだ人が取り違えないよう、試験だと分かる文言を必ず入れる。バッチごとにディレクトリとファイル名が似ていると、別のバッチのディレクトリで追記してしまう。手順書の `cd` 先とファイル名の組を、試験の前に1つずつ照らし合わせる。
+
+死活監視（決まった時刻に行が来ないと鳴るアラーム）は、`/etc/cron.d` の該当行をコメントにしてバッチを止めて試した。試験のあとにコメントを外し忘れると本当にバッチが止まったままになるので、外したことを確認する手順まで手順書に書いておく。
 
 ## かかった時間
 

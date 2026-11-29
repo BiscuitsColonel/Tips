@@ -1,6 +1,6 @@
 # Fargate の監視エージェントのサイドカーだけを落とす試験と、コンテナ再起動ポリシーで終了コード 0 を無視すると戻らない件
 
-Fargate のタスクに Datadog Agent をサイドカーで入れたとき、Agent だけが落ちてもアプリが動き続けるか、Agent を自動で戻せるかを試した。ECS Exec で詰まった点と、コンテナ再起動ポリシーの実測を残す。
+Fargate のタスクに Datadog Agent をサイドカーで入れたとき、Agent だけが落ちてもアプリが動き続けるか、Agent を自動で戻せるかを試した。ECS Exec で詰まった点と、コンテナ再起動ポリシーの実測を残す。Agent イメージの取得経路（プルスルーキャッシュ）は [ECS Fargate の Java アプリに Datadog APM を入れるとき](../../Monitoring/ECS-FargateのJavaアプリにDatadog-APMを入れるとき、Agentイメージの取得経路で決めたことと、サイドカーだけ先に出してよい点.md) にある。
 
 ## サイドカーは essential を false にする
 
@@ -42,9 +42,3 @@ ECS のコンテナ再起動ポリシーを Agent コンテナに付けた。
 実測では、kill から約 16 秒で Agent が再起動した。止まっている時間が短く、マネジメントコンソールでは停止の状態が一度も見えなかった。アプリ側（dd-java-agent）には `Failed to connect to localhost/127.0.0.1:8126` の WARN が 1 回だけ出て、APM へのデータは kill のあとも続いた。
 
 Agent が戻らない場合に気づけるよう、`datadog.agent.running` をクラスタごとに見て、3 分間 0 またはデータ無しで通知する監視も足した。
-
-## Agent のイメージは ECR のプルスルーキャッシュ経由で取る
-
-Agent のイメージを `public.ecr.aws/datadog/agent` から毎回取っていると、毎日止めて起こす検証環境では NAT Gateway のデータ転送料が積み上がる。ECR のプルスルーキャッシュルールを作り、タスク定義のイメージをキャッシュ側の URI（`123456789012.dkr.ecr.ap-northeast-1.amazonaws.com/<prefix>/datadog/agent:<tag>`）に替えた。
-
-Agent の環境変数では、ロードバランサーのヘルスチェックをトレースから外す `DD_APM_IGNORE_RESOURCES="GET /actuator/health"` も入れた。
