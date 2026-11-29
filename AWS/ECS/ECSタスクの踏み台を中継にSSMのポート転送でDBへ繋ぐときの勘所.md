@@ -45,6 +45,25 @@ DB へのポート転送を `StartSession` で検知するルールを作ると�
 
 復元したクラスタの確認で、手元のポートが他の作業者の転送と同じ番号だと、復元先ではなく元のクラスタに繋がってしまう。転送の前に `lsof -nP -iTCP:<port> -sTCP:LISTEN` で何も待ち受けていないことを見て、繋いだら Aurora なら `SELECT aurora_db_instance_identifier()` で繋ぎ先を確かめてから SQL を流す。
 
+## ポート転送を使わせる IAM ポリシーには、セッションのドキュメントも入れる
+
+シェルの接続だけを許していた利用者にポート転送を使わせたら、`AccessDenied` になった。`ssm:StartSession` は、接続先（インスタンスやタスク）と、使うセッションのドキュメントの両方で権限を確かめる。ドキュメントを指定しない接続は既定の `SSM-SessionManagerRunShell` を使うので、シェルしか許していないポリシーでは、`--document-name AWS-StartPortForwardingSession` などを付けた接続が通らない（[Start a session with a document by specifying the session documents in IAM policies](https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-specify-session-document.html)、2026-11-29 確認）。
+
+```json
+{
+  "Effect": "Allow",
+  "Action": "ssm:StartSession",
+  "Resource": [
+    "arn:aws:ec2:ap-northeast-1:123456789012:instance/i-0123456789abcdef0",
+    "arn:aws:ssm:*:*:document/SSM-SessionManagerRunShell",
+    "arn:aws:ssm:*:*:document/AWS-StartPortForwardingSession",
+    "arn:aws:ssm:*:*:document/AWS-StartPortForwardingSessionToRemoteHost"
+  ]
+}
+```
+
+使わせるドキュメントだけを並べる。たとえば SSH のトンネル（`AWS-StartSSHSession`）まで許すかは、別に決める。
+
 ## 参考
 
 - [Monitor Amazon ECS containers with ECS Exec](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html)

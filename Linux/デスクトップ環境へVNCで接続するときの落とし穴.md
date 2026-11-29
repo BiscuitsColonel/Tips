@@ -1,8 +1,8 @@
-# Ubuntu・CentOS 7 のデスクトップへ VNC で接続するときの暗号化エラーと再起動時の対処
+# Linux のデスクトップへ VNC で接続するときの落とし穴（Vino の暗号化、Enter 後の黒画面、RHEL 6 の TigerVNC）
 
-サーバーに GUI を入れて VNC で操作するときに、クライアントが繋がらない・接続が切れる問題の回避策。
+サーバーに GUI を入れて VNC で操作するときに、クライアントが繋がらない・接続が切れる・VNC サーバーが起動しない問題の回避策。
 
-（2021-09 〜 2021-10 時点のメモ。Ubuntu デスクトップ、CentOS 7 で検証）
+（Ubuntu の節は 2021-09 〜 2021-10 時点のメモ。Ubuntu デスクトップ、CentOS 7 で検証）
 
 ## Ubuntu: Windows/Mac の VNC クライアントから繋がらない
 
@@ -18,7 +18,7 @@ $ gsettings set org.gnome.Vino require-encryption false
 $ DISPLAY=:0 gsettings set org.gnome.Vino require-encryption false
 ```
 
-設定は「設定 > 共有 > 画面共有」を ON にし、アクセスオプションでパスワードを要求する形にしておく。
+CentOS 7 も Vino を使う場合は、Ubuntu と同じ暗号化の無効化が必要になる。
 
 ### Enter キーで接続が切れ、再接続すると画面が真っ黒になる
 
@@ -30,69 +30,24 @@ $ sudo service lightdm restart
 
 lightdm は `sudo apt -y install lightdm` で入れて切り替えたものを使っている。
 
-### Vino の代わりに x11vnc を systemd で常駐させる
+## RHEL 6 以前の場合: RealVNC を外して TigerVNC を入れると起動しない
 
-```sh
-$ sudo apt -y install x11vnc
-$ sudo x11vnc -storepasswd /etc/x11vnc.passwd
-$ sudo chmod 600 /etc/x11vnc.passwd
+RHEL 6 系のサーバーで、先に入っていた RealVNC を削除して TigerVNC に入れ替えたとき、TigerVNC が起動しなかった。chkconfig と service で管理する古い OS での話である。
+
+`yum list installed | grep vnc` で RealVNC のサーバーを見つけて `yum remove` し、`yum install tigervnc-server` と `chkconfig --level 35 vncserver on` で入れ替えた。起動すると次のようなエラーが出た。
+
+```text
+Fatal server error: could not open default font 'fixed'
+xsetroot: unable to open display
+vncconfig: error while loading shared libraries: libX11.so.6: cannot open shared object file
 ```
 
-`/etc/systemd/system/x11vnc.service` を次の内容で作る。
+パッケージを削除したあとも、RealVNC の実行ファイルが `/usr/local/bin/vncserver` に残っていた。起動スクリプト `/etc/init.d/vncserver` は、その残った RealVNC 側の `vncserver` を起動していたので、TigerVNC が起動しなかった。
 
-```ini
-[Unit]
-Description=x11vnc (Remote access)
-After=network-online.target
+起動スクリプトの中の `vncserver` を、TigerVNC の絶対パス `/usr/bin/vncserver` に書き換えて起動できた。起動時のログには起動した VNC の種類が出るので、どちらが動いたかはログで確かめられる。
 
-[Service]
-Type=simple
-ExecStart=/usr/bin/x11vnc -auth guess -display :0 -rfbauth /etc/x11vnc.passwd -rfbport 5900 -forever -loop -noxdamage -repeat -shared
-ExecStop=/bin/kill -TERM $MAINPID
-ExecReload=/bin/kill -HUP $MAINPID
-KillMode=control-group
-Restart=on-failure
+それでも起動しないときのために `libXfont`、`xorg-x11-xinit`、`xorg-x11-fonts-Type1` を入れる手順もメモにあったが、必要だったかは確かめていない。
 
-[Install]
-WantedBy=graphical.target
-```
+### GUI のアプリを sudo で起動すると X に繋がらない
 
-```sh
-$ sudo systemctl daemon-reload
-$ sudo systemctl enable x11vnc
-$ sudo systemctl start x11vnc
-```
-
-`-auth guess` は、ログイン画面の前から X の認証情報を探して繋ぐための指定。
-
-## CentOS 7: GNOME と xrdp / TigerVNC
-
-```sh
-# yum update grub2-common -y
-# yum install fwupdate-efi -y
-# yum groupinstall graphical-server-environment -y
-# yum install xrdp tigervnc-server mesa-libEGL -y
-# systemctl enable --now xrdp
-# systemctl set-default graphical.target
-# reboot
-```
-
-TigerVNC はユーザーごとのユニットを作る。テンプレートの `vncserver@.service` をコピーし、行 32 と 50 にある `<USER>` を使うユーザー名に置換する。
-
-```sh
-# cp /usr/lib/systemd/system/vncserver@.service /etc/systemd/system/vncserver-<user>@.service
-# sed -i -e '32,50 s/<USER>/<user>/' /etc/systemd/system/vncserver-<user>@.service
-# su - <user>
-$ vncpasswd    # view-only password は n
-$ exit
-# systemctl daemon-reload
-# systemctl --now enable vncserver-<user>@:1
-```
-
-接続先は VNC のポート 5900 台（ディスプレイ :1 なら 5901）。GNOME の color-manager が毎回認証を求めてくるのを避けたい場合は、polkit のルールで `org.freedesktop.color-manager.*` のアクションを許可する（`/etc/polkit-1/rules.d/` に置く）。
-
-CentOS 7 も Vino を使う場合は、Ubuntu と同じ暗号化の無効化が必要になる。
-
-```sh
-$ DISPLAY=:0 gsettings set org.gnome.Vino require-encryption false
-```
+VNC のデスクトップ上で、GUI のアプリを sudo（root）で起動すると `cannot connect X11` で失敗した。画面を持っているのは VNC のユーザーで、アプリを起動したのは root なので、X サーバーへの接続を許されていない。`xhost +` で許可する方法もあるが、アプリを画面と同じユーザーで起動するように変えて、`xhost` は使わずに済ませた。

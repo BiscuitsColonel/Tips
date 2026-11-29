@@ -14,8 +14,7 @@ Enhanced Monitoring の OS メトリクスを障害当日の朝から並べて�
 
 メモリを圧迫していたのは、shared_buffers の外側で使われる領域（接続ごとのメモリや、クエリ実行時の work_mem）だった。shared_buffers は既定値（インスタンスのメモリの 7 割強）のままだった。
 
-補足（公式の Knowledge Center で確認）: shared_buffers の既定値は、RDS PostgreSQL ではメモリの 25%、Aurora PostgreSQL ではインスタンスクラスに応じて 50〜75% になっている。Aurora はストレージ層の作りから OS のファイルキャッシュとの二重バッファを持たないためで、AWS は 75% の既定値を推奨している。接続数が多い、work_mem を大きく使う、といったワークロードでは下げる必要がある場合もある。
-出典: https://repost.aws/knowledge-center/rds-aurora-postgresql-shared-buffers
+補足: shared_buffers の既定値は、RDS PostgreSQL ではメモリの 25%、Aurora PostgreSQL ではインスタンスクラスに応じて 50〜75% で、AWS は Aurora に 75% を推奨している（[Knowledge Center](https://repost.aws/knowledge-center/rds-aurora-postgresql-shared-buffers)）。接続数が多い、work_mem を大きく使うワークロードでは下げる必要がある場合もある。
 
 ## shared_buffers を下げなかった理由
 
@@ -33,21 +32,3 @@ shared_buffers を下げれば、接続とクエリに回せるメモリは増�
 4. 1〜3 の効果を Swap の監視で確かめてから、スペックダウンや shared_buffers の調整に進む
 
 ほかの案として、管理画面の読み取りをリーダーへ寄せ、リーダーだけスペックを上げる形がある。ライターが落ちたときの影響が大きいので負荷をリーダーへ逃がせるが、管理画面の重い処理の影響を、同じリーダーを使うアプリがそのまま受けるというトレードオフがある。
-
-## 関連: アプリ側のコネクションプール
-
-DB の接続先を DNS 名（FQDN）で切り替えられるようにするには、各アプリの接続ライブラリを HikariCP のような再接続の設定を持つものにそろえる。設定の例は次のとおり。`max-lifetime` を短めにして、接続先の切り替え後に古い接続が残り続けないようにしている。
-
-```yaml
-spring:
-  datasource:
-    url: jdbc:postgresql://${DBHOST}:5432/${DBNAME}?connectTimeout=5000&socketTimeout=10000
-    hikari:
-      minimum-idle: 5
-      maximum-pool-size: 10
-      connectionTimeout: 10000
-      idle-timeout: 120000
-      keepaliveTime: 60000
-      max-lifetime: 120000
-      leakDetectionThreshold: 10000
-```

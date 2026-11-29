@@ -14,9 +14,9 @@ NLB は AZ ごとにノード（IP アドレス）を持ち、その DNS 名は�
 
 ```sh
 $ nslookup example-nlb-0123456789abcdef.elb.ap-northeast-1.amazonaws.com
-Addresses: 10.0.1.10   # AZ-a のノード
-           10.0.2.10   # AZ-c のノード
-           10.0.3.10   # AZ-d のノード
+Addresses: 192.0.2.10     # AZ-a のノード
+           198.51.100.10  # AZ-c のノード
+           203.0.113.10   # AZ-d のノード
 ```
 
 クロスゾーン負荷分散を有効にすると、どの AZ のノードに当たっても、正常（Healthy）なターゲットのどれかに振られる。
