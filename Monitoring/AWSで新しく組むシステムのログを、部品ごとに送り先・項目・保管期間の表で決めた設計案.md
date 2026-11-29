@@ -29,7 +29,7 @@
 {
   "timestamp": "2025-01-10T09:00:00.123+09:00",
   "level": "ERROR",
-  "source_ip": "10.0.0.1",
+  "source_ip": "192.0.2.1",
   "file": "OrderService.java",
   "line": 120,
   "request_id": "<API Gateway のリクエスト ID>",

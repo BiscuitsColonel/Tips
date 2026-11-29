@@ -13,7 +13,7 @@
 5. keepalived はプライマリ、スタンバイの順に起動し、`ip addr` で一時 VIP がプライマリにだけ付いていることを見る
 
 ```sh
-pg_basebackup -U <replication_user> -h 10.0.0.11 -D <data_dir>
+pg_basebackup -U <replication_user> -h 192.0.2.11 -D <data_dir>
 ```
 
 ## 切替試験は 2 経路で行う
