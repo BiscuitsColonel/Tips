@@ -1,19 +1,8 @@
 # .terraform.lock.hcl の zh と h1 の違いと、複数プラットフォームで checksum が合わないときの考え方
 
-Terraform 0.14 で入った `.terraform.lock.hcl` に記録されるハッシュには `zh` と `h1` の2種類がある。違いを知っておくと、手元は macOS で CI は Linux のような環境で起きる checksum の不一致を説明できる。
+Terraform 0.14 で入った `.terraform.lock.hcl` に記録されるハッシュには `zh` と `h1` の2種類がある。手元は macOS で CI は Linux のような環境で起きる checksum の不一致を、ミラー経由で入れたときの観測と合わせて残す。zh と h1 の定義と `terraform providers lock -platform=...` の使い方は公式の [Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock) にある。
 
 （2021-11 時点のメモ。Terraform 0.14 系で確認）
-
-## zh と h1
-
-| 種類 | 中身 |
-| --- | --- |
-| `zh:` | Registry が配るプロバイダの zip のハッシュ。Registry のオリジンから取ったときは、全プラットフォーム分がまとめて記録される |
-| `h1:` | 実際に取り込んだプラットフォームのバイナリのハッシュ |
-
-通常は `terraform init` で、最初に実行したプラットフォームの `h1` しか記録されない。プラットフォームが混在する環境では checksum の不一致が起きる。
-
-公式ドキュメントでは、`zh` は旧形式、`h1` は現在推奨の形式とされている。Registry のオリジンから入れると zh が全プラットフォーム分、h1 が実行環境の分だけ入る。あらかじめ両方を作るには `terraform providers lock -platform=...` を使う（[Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock)）。
 
 ## ミラーやキャッシュから入れた場合
 
@@ -45,7 +34,3 @@ $ timeout 600 terraform init
 ```
 
 `UE` のプロセスは再起動するまで残った。
-
-## provider ブロックの version
-
-0.13 以降は `required_providers` の `source` と `version` で指定する。provider ブロックの `version` は非推奨で、メモ当時（0.14）は警告が出ていた。

@@ -57,8 +57,8 @@
 
 ## Ansible
 
-- [自作 playbook「HAProxy + Pacemaker で冗長化した Web / SMTP 振り分け環境」の構成と順序依存](Ansible/ansible-haproxy_HAProxyとPacemakerとnginxとpostfixの構築playbook.md)
-- [自作 playbook「PostgreSQL + Zabbix 構築」: 何をするものか、冪等にした書き方、bash 履歴の syslog 化](Ansible/ansible-zabbix_PostgreSQLとZabbixを冪等に構築するplaybook.md)
+- [自作 playbook「HAProxy + Pacemaker で冗長化した Web / SMTP 振り分け環境」の順序依存](Ansible/ansible-haproxy_HAProxyとPacemakerとnginxとpostfixの構築playbook.md)
+- [自作 playbook「PostgreSQL + Zabbix 構築」: 冪等にした書き方で踏んだ点](Ansible/ansible-zabbix_PostgreSQLとZabbixを冪等に構築するplaybook.md)
 - [Ansible の ignore_errors・failed_when・check_mode・Gathering Facts を実際に動かして確かめた挙動](Ansible/ignore_errorsとfailed_whenとcheck_modeの挙動の違い.md)
 
 ## Container
@@ -184,10 +184,10 @@
 - [bash を SYSLOG_HISTORY 付きで再コンパイルし、全ユーザーのコマンド履歴を rsyslog に残す](Linux/bashのコマンド履歴をrsyslogに集める再コンパイル手順.md)
 - [cron だけで N 世代を使い回すバックアップ（日数を N で割ったあまりをサフィックスにする）](Linux/cronでN世代を使い回すバックアップ.md)
 - [/etc/environmentに置いた環境変数はsshでは見えてもsuやcronのバッチでは読まれないことがある](Linux/etc-environmentに置いた環境変数はsshでは見えてもsuやcronのバッチでは読まれないことがある.md)
-- [logrotate を決まった時刻に回し、ローテート後の日付を前日にそろえ、失敗を syslog に残す](Linux/logrotateを決まった時刻に回し日付と失敗を管理する運用.md)
+- [logrotate を 0 時に回すとローテート後の日付が当日になる問題と、失敗を syslog の ALERT に一本化した判断](Linux/logrotateを決まった時刻に回し日付と失敗を管理する運用.md)
 - [Ubuntu・CentOS 7 のデスクトップへ VNC で接続するときの暗号化エラーと再起動時の対処](Linux/デスクトップ環境へVNCで接続するときの落とし穴.md)
 - [DB サーバーのバックアップ先に CIFS/NFS 共有をマウントするときの勘所（マウント先の作り方と UID/GID の揃え方）](Linux/バックアップ用の共有ストレージをfstabでマウントするときの勘所.md)
-- [EOL した CentOS の yum 復旧・旧バージョン導入と、Ubuntu の dpkg 上書きエラー対処](Linux/古いOSのパッケージ管理トラブル対処.md)
+- [EOL した CentOS の yum 復旧と旧バージョン導入](Linux/古いOSのパッケージ管理トラブル対処.md)
 - [複製した VM へ Web サーバーを移し、旧サーバーの IP を別名で引き継いで切り替えた手順と踏んだ点](Linux/複製したVMへWebサーバーを移し、旧サーバーのIPを別名で引き継いで切り替えた手順と踏んだ点.md)
 
 ## Middleware
@@ -278,10 +278,10 @@
 - [Terraform を 0.14 から 1.3 へ上げたとき、Apple シリコンで template プロバイダが入らず init が失敗した](Terraform/Terraformを0.14から1.3へ上げたとき、Appleシリコンでtemplateプロバイダが入らずinitが失敗した.md)
 - [Terragrunt で tfstate をリソース単位に分割して運用するときの勘所](Terraform/Terragruntでtfstateを分割して運用するときのメモ.md)
 - [Terraform の ignore_changes で RDS の再作成や秘密値の上書きを避ける](Terraform/ignore_changesで再作成と値の上書きを避ける.md)
+- [terraform plan の並列度を上げて実行時間を半分にした実測](Terraform/terraform-planの並列度を上げて実行時間を半分にした実測.md)
 - [.terraform.lock.hcl の zh と h1 の違いと、複数プラットフォームで checksum が合わないときの考え方](Terraform/プロバイダのロックファイルのzhとh1.md)
 - [本番の定義を使い捨て環境へ流して初回リリースを通しで試した結果](Terraform/本番の定義を使い捨て環境へ流して初回リリースを通しで試した結果.md)
 - [適用済みで未マージの変更があるときに apply して消した事故と復旧](Terraform/適用済みで未マージの変更があるときにapplyして消した事故と復旧.md)
-- [terraform plan・apply を速くする](Terraform/高速化.md)
 
 ## Windows
 

@@ -6,7 +6,7 @@
 
 ## Aurora クラスタで再作成される場合
 
-`aws_rds_cluster` を作った後、設定以外の変更や、再作成が不要な変更をしても、クラスタを作り直そうとする差分が出ることがあった。回避策は `master_password` と `availability_zones` を `ignore_changes` に入れて Terraform の管理から外すことだった。既知の問題で、この設定以外に回避方法は見つからなかった。
+`aws_rds_cluster` を作った後、設定以外の変更や、再作成が不要な変更をしても、クラスタを作り直そうとする差分が出ることがあった。回避策は `master_password` と `availability_zones` を `ignore_changes` に入れて Terraform の管理から外すことだった。2021-11 時点では既知の問題で、この設定以外に回避方法は見つからなかった。
 
 ```hcl
 resource "aws_rds_cluster" "main" {

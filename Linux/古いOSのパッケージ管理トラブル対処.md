@@ -1,8 +1,8 @@
-# EOL した CentOS の yum 復旧・旧バージョン導入と、Ubuntu の dpkg 上書きエラー対処
+# EOL した CentOS の yum 復旧と旧バージョン導入
 
-古い CentOS を検証用に動かすときの yum まわりの障害と、Ubuntu で `apt upgrade` が dpkg のエラーで止まったときの対処。
+古い CentOS を検証用に動かすときの yum まわりの障害と対処。
 
-（2020-09 〜 2021-05 時点のメモ。CentOS 6/7 と Ubuntu で検証。CentOS 6 は 2020-11-30、CentOS 7 は 2024-06-30 に更新が終了している。出典: [CentOS Linux](https://www.centos.org/centos-linux/)、[FAQ: CentOS Stream Updates](https://www.redhat.com/en/blog/faq-centos-stream-updates)）
+（2020-09 〜 2021-05 時点のメモ。CentOS 6/7 で検証。CentOS 6 は 2020-11-30、CentOS 7 は 2024-06-30 に更新が終了している。出典: [CentOS Linux](https://www.centos.org/centos-linux/)、[FAQ: CentOS Stream Updates](https://www.redhat.com/en/blog/faq-centos-stream-updates)）
 
 ## CentOS: yum が `Cannot find a valid baseurl for repo: base` で失敗する
 
@@ -94,25 +94,3 @@ CentOS Linux release 7.4.1708 (Core)
 ```
 
 完了後に OS を再起動して、バージョンが変わっていることを確認する。
-
-## Ubuntu: `apt upgrade` が dpkg の展開エラーで止まる
-
-パッケージの展開中に、別パッケージが持つファイルを上書きしようとして dpkg が失敗することがある（例では `flat-remix` のアイコンファイルが `Not allowed to overwrite` 扱いになった）。
-
-```text
-dpkg: error processing archive /var/cache/apt/archives/flat-remix_20190908_amd64.deb (--unpack):
- ...
-E: Sub-process /usr/bin/dpkg returned an error code (1)
-```
-
-エラーになった `.deb` を指定して、強制上書きで入れ直すと解消した。
-
-```sh
-$ sudo dpkg -i --force-overwrite /var/cache/apt/archives/flat-remix_20190908_amd64.deb
-```
-
-今回はアイコンセットだったので上書きで問題ないと判断した。システムに関わるパッケージで同じエラーが出たら、強制上書きの前に、衝突しているファイルの持ち主を調べる。上書きしても直らない場合は、該当パッケージを一度削除して入れ直す。
-
-```sh
-$ sudo dpkg -P flat-remix
-```
