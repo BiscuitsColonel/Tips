@@ -153,9 +153,9 @@
 
 ## SpringBoot
 
-- [Spring Boot 4 と Java 25 で新規にバックエンドを組んで踏んだ非互換](SpringBoot/Spring Boot 4とJava 25で新規に組んで踏んだ非互換.md)
-- [Spring Modulith の verify を後から入れるために、パッケージの循環を凍結して減らす](SpringBoot/Spring Modulithのverifyを後から入れるためにパッケージの循環を凍結して減らす.md)
-- [Thymeleaf SSR で JavaScript を使わずに確認モーダルを組む](SpringBoot/Thymeleaf SSRでJavaScriptを使わずに確認モーダルを組む.md)
+- [Spring Boot 4 と Java 25 で新規にバックエンドを組んで踏んだ非互換](<SpringBoot/Spring Boot 4とJava 25で新規に組んで踏んだ非互換.md>)
+- [Spring Modulith の verify を後から入れるために、パッケージの循環を凍結して減らす](<SpringBoot/Spring Modulithのverifyを後から入れるためにパッケージの循環を凍結して減らす.md>)
+- [Thymeleaf SSR で JavaScript を使わずに確認モーダルを組む](<SpringBoot/Thymeleaf SSRでJavaScriptを使わずに確認モーダルを組む.md>)
 - [Spring Boot のコンテキストパスを設定する](SpringBoot/コンテキストパスの設定.md)
 
 ## Terraform
@@ -179,8 +179,8 @@
 ## Work
 
 - AI開発 / [AI にソースを静的解析させて不具合を調べるときのレポートの型と、そこで見つかった直し方の落とし穴](Work/AI開発/AIにソースを静的解析させて不具合を調べるときのレポートの型と、そこで見つかった直し方の落とし穴.md)
-- AI開発 / [Claude Code に任せる操作の境界を permissions の ask で引く](Work/AI開発/Claude Codeに任せる操作の境界をpermissionsのaskで引く.md)
-- AI開発 / [Claude Code の rules を paths で必要なときだけ読ませる](Work/AI開発/Claude Codeのrulesをpathsで必要なときだけ読ませる.md)
+- AI開発 / [Claude Code に任せる操作の境界を permissions の ask で引く](<Work/AI開発/Claude Codeに任せる操作の境界をpermissionsのaskで引く.md>)
+- AI開発 / [Claude Code の rules を paths で必要なときだけ読ませる](<Work/AI開発/Claude Codeのrulesをpathsで必要なときだけ読ませる.md>)
 - AI開発 / [GitHub Projects の工程管理を、人ではなく Claude Code に更新させる運用の勘所](Work/AI開発/GitHub-Projectsの工程管理をClaude-Codeに更新させる運用の勘所.md)
 - AI開発 / [PR の AI レビューを CI で回して踏んだ落とし穴](Work/AI開発/PRのAIレビューをCIで回して踏んだ落とし穴.md)
 - AI開発 / [チーム共通の設定リポジトリをstash付きのpullで更新すると個人のファイルが消える](Work/AI開発/チーム共通の設定リポジトリをstash付きのpullで更新すると個人のファイルが消える.md)
