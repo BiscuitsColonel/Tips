@@ -1,0 +1,24 @@
+# pre-commit hook を通らない変更（GitHub の Web 画面での直接編集、hook を設定していない clone）も同じ検査にかける。
+# .claude/sensitive-words.local.txt は git の管理外なので、ここでは勤務先・顧客の名前を検査できない。
+name: check-tips
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: check-tips
+        run: python3 scripts/check-tips.py
+      - name: tests
+        run: python3 -m unittest discover -s scripts/tests
