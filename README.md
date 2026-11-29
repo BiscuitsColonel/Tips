@@ -7,6 +7,7 @@
 ## AWS
 
 - ALB / [ALB のリスナールールの優先度を入れ替えてメンテナンス画面へ切り替える](AWS/ALB/ALBのリスナールールの優先度を入れ替えてメンテナンス画面へ切り替える.md)
+- ALB / [IPアドレスで接続される内部のALBに自己署名証明書を付けるときは、SANにIPを並べてリスナーのデフォルト証明書にする](AWS/ALB/IPアドレスで接続される内部のALBに自己署名証明書を付けるときは、SANにIPを並べてリスナーのデフォルト証明書にする.md)
 - APIGateway / [Slack 通知を API Gateway・SQS・Lambda の中継に集め、API 定義の公開順を Terraform でそろえた](AWS/APIGateway/Slack通知をAPIGatewayとSQSとLambdaの中継に集め、API定義の公開順をTerraformでそろえた.md)
 - Athena / [AWS のログを Athena で読むテーブルが、エラーを出さずに空や 0 件を返す原因と見つけ方](AWS/Athena/AWSのログをAthenaで読むテーブルが、エラーを出さずに空や0件を返す原因と見つけ方.md)
 - Backup / [EBS スナップショットから EC2 を復旧する手順と、AWS Backup から EFS を復元したときの置き場所](AWS/Backup/AWS-Backupからの復元手順（EC2のEBSとEFS）.md)
