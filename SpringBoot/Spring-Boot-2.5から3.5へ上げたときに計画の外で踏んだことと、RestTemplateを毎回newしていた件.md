@@ -6,15 +6,8 @@ Spring Boot 2.5.10 の API を 3.5.12 へ上げたときに、移行計画に無
 
 | 起きたこと | 原因 | 対応 |
 | --- | --- | --- |
-| Gradle のビルドが `class file major version 69` で失敗 | Gradle 7.5 は Spring Boot 3.5 に対応していない | Gradle 8.10 へ上げた |
-| Gradle 8.10 でも同じエラー | 手元の JDK が 25 で、Gradle 8.10 が対応するのは 23 まで | `JAVA_HOME` を 17 に固定した（direnv や sdkman で恒久化する） |
-| JaCoCo の `xml.enabled` が不明なプロパティ | Gradle 8 で `*.enabled` が `*.required` に変わった | 書き換えた |
 | 404 のときの独自エラー応答が返らなくなる | Spring Framework 6 では、ハンドラが見つからないときに `NoHandlerFoundException` ではなく `NoResourceFoundException` が投げられる場面がある | 例外ハンドラに `NoResourceFoundException` を足した |
 | `ResponseEntity#getStatusCode()` の型不一致 | 戻り値が `HttpStatus` から `HttpStatusCode` に変わった。`getRawStatusCode()` は削除 | 下の節 |
-| `RestTemplateBuilder#setConnectTimeout` と `@SpyBean` が非推奨 | 3.4 以降の変更 | `connectTimeout`・`@MockitoSpyBean` に置き換えた |
-| Springfox が動かない | Spring Boot 3 に対応していない | SpringDoc OpenAPI へ移した |
-
-テストが実 DB に書き込み、`@FixMethodOrder` で実行順に頼っていたので、JUnit 5 の `@TestMethodOrder` への置き換えを漏らすと順序が崩れ、DB に不整合なデータが残る。移行作業の間は、テスト用の DB を専用に分けた。
 
 マルチモジュールの Gradle で、共有モジュールの `resolutionStrategy.force` で Jackson の版を固定していたが、その指定は共有モジュール自身の依存解決にしか効いておらず、API のモジュールでは Spring Boot の BOM が決めた版になっていた。本番に載る jar の版は、`./gradlew :api:dependencies --configuration runtimeClasspath` と jar の中身で確かめる。
 

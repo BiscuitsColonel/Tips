@@ -171,9 +171,9 @@
 ## IDE
 
 - Eclipse / [Eclipse で Maven の「プロジェクトの更新」をするとコンテキストルートと動的 Web モジュールの版が書き換わる](IDE/Eclipse/EclipseでMavenのプロジェクトの更新をするとコンテキストルートと動的Webモジュールの版が書き換わる.md)
-- Eclipse / [Eclipse の設定](IDE/Eclipse/設定.md)
+- Eclipse / [Eclipse に共有の Checkstyle とフォーマッタ設定を取り込む](IDE/Eclipse/Eclipseに共有のCheckstyleとフォーマッタ設定を取り込む.md)
+- IntelliJ / [IntelliJ IDEA で XML を整形すると SQL に差分が出るのを防ぐ](IDE/IntelliJ/IntelliJ-IDEAでXMLを整形するとSQLに差分が出るのを防ぐ.md)
 - IntelliJ / [TLS を検査するプロキシの配下で JetBrains の AI 補完プラグインを使うには、Node.js と JRE の 2 か所に証明書を入れる](IDE/IntelliJ/TLSを検査するプロキシの配下でJetBrainsのAI補完プラグインを使うには、Node.jsとJREの2か所に証明書を入れる.md)
-- IntelliJ / [IntelliJ IDEA で XML を整形すると SQL に差分が出るのを防ぐ](IDE/IntelliJ/設定.md)
 
 ## Linux
 
@@ -211,11 +211,11 @@
 - [Firebase を組み込んだモバイルアプリを、接続先を絞ったネットワークで使うときに許可する接続先](Mobile/Firebaseを組み込んだモバイルアプリを、接続先を絞ったネットワークで使うときに許可する接続先.md)
 - [Flutter ではないネイティブ iOS アプリを Codemagic の codemagic.yaml でビルドするとき、署名で詰まった 2 点](Mobile/FlutterではないネイティブiOSアプリをCodemagicのcodemagic.yamlでビルドするとき、署名で詰まった2点.md)
 - [Flutter を 3.10 系から 3.47 へ上げたときに、デバイスの保存データ・ネイティブライブラリ・見た目で踏んだこと](Mobile/Flutterを3.10系から3.47へ上げたときに、デバイスの保存データ・ネイティブライブラリ・見た目で踏んだこと.md)
+- [iPadOS 26 以降で UIRequiresFullScreen のアプリが縮小表示になる件と、TestFlight ビルドの最低 iOS を 15 にした判断](Mobile/iPadOS26以降でUIRequiresFullScreenのアプリが縮小表示になる件と、TestFlightビルドの最低iOSを15にした判断.md)
 - [取引先の MDM へ iOS アプリを配るときに、取引先の署名鍵を預からない方式を選ぶ](Mobile/取引先のMDMへiOSアプリを配るときに、取引先の署名鍵を預からない方式を選ぶ.md)
 - [古い Objective-C の iOS アプリを Xcode 26 へ移すとき、起動画面を storyboard にすると画面が左上に縮んだ件と、非推奨 API の置き換えで見たこと](Mobile/古いObjective-CのiOSアプリをXcode-26へ移すとき、起動画面をstoryboardにすると画面が左上に縮んだ件と、非推奨APIの置き換えで見たこと.md)
 - [本番での先行利用の期間に業務アプリをストアで一般公開しないと決めた理由と、配り方の比較](Mobile/本番での先行利用の期間に業務アプリをストアで一般公開しないと決めた理由と、配り方の比較.md)
 - [業務用 Android 端末へ OS パッチとアプリを遠隔配信して踏んだこと](Mobile/業務用Android端末へOSパッチとアプリを遠隔配信して踏んだこと.md)
-- [業務用モバイルアプリの毎年のOS対応で、iPadのマルチタスク表示と最低iOSとストア掲載停止で踏んだこと](Mobile/業務用モバイルアプリの年次OS対応とストア要件で踏んだこと.md)
 
 ## Monitoring
 
@@ -249,7 +249,7 @@
 - [バッチで KMS のデータキーを使い、AES-CTR で項目を暗号化する](Security/KMSのデータキーとAES-CTRでバッチの項目を暗号化する.md)
 - [OWASP ZAP を Playwright のプロキシにして、MFA のある Web アプリの認証後の画面を診断する](Security/OWASP-ZAPをPlaywrightのプロキシにして、MFAのあるWebアプリの認証後の画面を診断する.md)
 - [パスワード再設定リンクのトークンはアクセスログのクエリに残るので、開いた時点で使い切ってセッションへ移す](Security/パスワード再設定リンクのトークンはアクセスログのクエリに残るので、開いた時点で使い切ってセッションへ移す.md)
-- [複数サーバーのパスワード定期変更を、管理用 DB 1つから一括で反映する](Security/パスワード定期変更を管理用DBで一括反映する.md)
+- [複数サーバーのパスワード定期変更を、管理用 DB 1つから一括で反映するときに踏んだ点](Security/パスワード定期変更を管理用DBで一括反映する.md)
 - [パスワード欄の表示切り替えを、CSP で nonce 付きの1本のスクリプトだけ許して足す](Security/パスワード欄の表示切り替えを、CSPでnonce付きの1本のスクリプトだけ許して足す.md)
 - [メール MFA を使う Cognito のプールで、パスワード再設定をどう持つか](Security/メールMFAを使うCognitoのプールでパスワード再設定をどう持つか.md)
 - [メール OTP だけの MFA で受信箱を失った利用者の戻し方と、Cognito で登録メールを付け替えるときの落とし穴](Security/メールOTPだけのMFAで受信箱を失った利用者の戻し方と、Cognitoで登録メールを付け替えるときの落とし穴.md)
@@ -285,10 +285,10 @@
 
 ## Windows
 
-- [PC を経由して PS4 などの機器をインターネットに繋ぐ（ブリッジ接続と ForceCompatibilityMode）](Windows/PCからPS4へLANを繋ぐブリッジ接続とForceCompatibilityMode.md)
 - [PowerShell と VBScript で、スヌーズ付きの Windows トースト通知（リマインダー）を出す](Windows/PowerShellとVBScriptでスヌーズ付きトースト通知を出す.md)
 - [Tera Term マクロで SSH に自動ログインする（パスワード認証・鍵認証・踏み台経由）](Windows/TeraTermマクロでSSH自動ログイン.md)
 - [サイドロードした UWP アプリが、別のユーザーにも入っていると再インストールに失敗する](Windows/サイドロードしたUWPアプリが、別のユーザーにも入っていると再インストールに失敗する.md)
+- [ブリッジ接続した Windows PC 経由の機器が IP を取れず 169.254 になるときは ForceCompatibilityMode を有効にする](Windows/ブリッジ接続したWindows-PC経由の機器がIPを取れず169.254になるときはForceCompatibilityModeを有効にする.md)
 - [レジストリの OS 名は Windows 11 でも「Windows 10」を返すので、ビルド番号で見分ける](Windows/レジストリのOS名はWindows11でもWindows10を返すので、ビルド番号で見分ける.md)
 
 ## Work

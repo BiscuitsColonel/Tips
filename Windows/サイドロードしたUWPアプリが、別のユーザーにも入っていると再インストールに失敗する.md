@@ -18,14 +18,6 @@ C:\Users\<ユーザー名>\AppData\Local\Packages\<パッケージファミリ�
 
 消す前に、入れ直すアプリのパッケージファミリー名を確かめる。配布先ごとに分けたビルドで、ファミリー名が同じものと違うものが混ざっていたためだ。
 
-## 補足: PowerShell で全ユーザーの分を外す方法
+## 未検証: PowerShell で全ユーザーの分を外す方法
 
-フォルダを手で消す代わりに、管理者の PowerShell で全ユーザーの分のパッケージを確かめて外せる。この事例では試していない。`Get-AppxPackage` と `Remove-AppxPackage` の `-AllUsers` は、どちらも管理者の権限が要る（[Get-AppxPackage](https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackage)、[Remove-AppxPackage](https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage)、2026-11-29 確認）。
-
-```powershell
-# 全ユーザーのうち、入っているものを確かめる
-Get-AppxPackage -AllUsers -Name "<パッケージ名>"
-
-# 全ユーザーの分を外す
-Get-AppxPackage -AllUsers -Name "<パッケージ名>" | Remove-AppxPackage -AllUsers
-```
+フォルダを手で消す代わりに、管理者の PowerShell で `Get-AppxPackage -AllUsers` と `Remove-AppxPackage -AllUsers` を使えば、全ユーザーの分のパッケージを確かめて外せる。この事例では試していないので、効くかどうかは未検証である（[Get-AppxPackage](https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackage)、[Remove-AppxPackage](https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage)、2026-11-29 確認）。
